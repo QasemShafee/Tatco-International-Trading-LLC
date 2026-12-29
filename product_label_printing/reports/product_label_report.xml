@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <template id="report_product_label">
+
+        <t t-call="web.html_container">
+
+            <t t-foreach="docs" t-as="doc">
+
+                <t t-set="taxes"
+                   t-value="doc.product_id.with_company(doc.company_id).taxes_id._filter_taxes_by_company(doc.company_id)"/>
+
+                <div class="article"
+                     t-att-data-oe-model="doc._name"
+                     t-att-data-oe-id="doc.id">
+
+                    <t t-foreach="range(doc.number_of_labels)" t-as="label">
+
+                        <div class="page"
+                             t-att-style="'page-break-after: %s;' % ('auto' if doc_last and label_last else 'always')">
+
+                            <div style="width:64mm; margin:0 auto; font-family:Arial,sans-serif; font-size:10px; line-height:1.15; color:#000000;">
+
+                                <!-- Company Name -->
+                                <div style="text-align:center; color:#B5282E; font-size:16px; font-weight:bold;">
+                                    <span t-field="doc.company_id.name"/>
+                                </div>
+
+                                <!-- Product Name -->
+                                <div style="text-align:center; font-size:11px; font-weight:bold;">
+                                    <span t-field="doc.product_id.name"/>
+                                </div>
+
+                                <div style="border-top:1px solid #B5282E; margin:3px 0;"></div>
+
+                                <!-- Item Code and Batch Reference -->
+                                <div style="overflow:hidden; font-size:9px;">
+
+                                    <span style="float:right;">
+                                        <strong>Batch Ref:</strong>
+                                        <span t-field="doc.batch_reference"/>
+                                    </span>
+
+                                    <strong>Item Code:</strong>
+                                    <span t-field="doc.product_id.default_code"/>
+
+                                </div>
+
+                                <!-- Product Information -->
+                                <strong>Production Date:</strong>
+                                <span t-out="doc.production_date.strftime('%d/%m/%Y')"/><br/>
+
+                                <strong>Expiry Date:</strong>
+                                <span t-out="doc.expiration_date.strftime('%d/%m/%Y')"/><br/>
+
+                                <strong>Country of Origin:</strong>
+                                <span t-field="doc.country_id.name"/><br/>
+
+                                <div style="border-top:1px solid #CCCCCC; margin:3px 0;"></div>
+
+                                <!-- Price Excluding VAT -->
+                                <div style="overflow:hidden; margin-bottom:2px;">
+
+                                    <span style="float:right;">
+                                        <span t-out="'%.2f' % doc.price_excl"/>
+                                        <span t-field="doc.currency_id.name"/>
+                                    </span>
+
+                                    Price Excl. VAT
+
+                                </div>
+
+                                <!-- VAT Amount -->
+                                <div style="overflow:hidden; margin-bottom:2px;">
+
+                                    <span style="float:right;">
+                                        <span t-out="'%.2f' % doc.vat_amount"/>
+                                        <span t-field="doc.currency_id.name"/>
+                                    </span>
+
+                                    VAT Amount
+
+                                    <t t-if="len(taxes) == 1 and taxes.amount_type == 'percent'">
+                                        (<span t-out="'%g' % taxes.amount"/>%)
+                                    </t>
+
+                                </div>
+
+                                <!-- Price Including VAT -->
+                                <div style="overflow:hidden; margin-top:2px; line-height:20px;">
+
+                                    <span style="float:right; font-size:17px; font-weight:bold;">
+                                        <span t-out="'%.2f' % doc.price_incl"/>
+                                        <span t-field="doc.currency_id.name"/>
+                                    </span>
+
+                                    <span style="font-size:12px; font-weight:bold;">
+                                        Price Incl. VAT
+                                    </span>
+
+                                </div>
+
+                                <!-- Reference-Only Barcode -->
+                                <div t-if="doc.barcode_value"
+                                     style="text-align:center; margin-top:3px;">
+
+                                    <span t-field="doc.barcode_value"
+                                          t-options="{
+                                              'widget': 'barcode',
+                                              'symbology': 'Code128',
+                                              'width': 600,
+                                              'height': 100,
+                                              'img_style': 'width:58mm;height:9mm;'
+                                          }"/>
+
+                                    <br/>
+
+                                    <span t-field="doc.barcode_value"/>
+
+                                </div>
+
+                                <div t-if="not doc.barcode_value"
+                                     style="text-align:center; color:red;">
+
+                                    Product reference missing
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </t>
+
+                </div>
+
+            </t>
+
+        </t>
+
+    </template>
+
+</odoo>
