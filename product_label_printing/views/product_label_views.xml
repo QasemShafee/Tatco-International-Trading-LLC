@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- List View -->
+    <record id="view_product_label_list" model="ir.ui.view">
+        <field name="name">product.label.printing.list</field>
+        <field name="model">product.label.printing</field>
+        <field name="arch" type="xml">
+            <list string="Product Labels">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="production_date"/>
+                <field name="expiration_date"/>
+                <field name="country_id"/>
+                <field name="batch_reference"/>
+                <field name="number_of_labels"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="price_incl"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_product_label_form" model="ir.ui.view">
+        <field name="name">product.label.printing.form</field>
+        <field name="model">product.label.printing</field>
+        <field name="arch" type="xml">
+            <form string="Product Label">
+                <sheet>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="product_id"
+                                   options="{'no_create': True}"/>
+
+                            <field name="production_date"/>
+                            <field name="expiration_date"/>
+                            <field name="barcode_value" readonly="1"/>
+                        </group>
+
+                        <group>
+                            <field name="country_id"
+                                   options="{'no_create': True}"/>
+
+                            <field name="number_of_labels"/>
+                            <field name="batch_reference"/>
+                            <field name="company_id"/>
+                        </group>
+                    </group>
+
+                    <group string="Pricing Information">
+                        <field name="currency_id" invisible="1"/>
+                        <field name="price_excl" readonly="1"/>
+                        <field name="vat_amount" readonly="1"/>
+                        <field name="price_incl" readonly="1"/>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_product_label_search" model="ir.ui.view">
+        <field name="name">product.label.printing.search</field>
+        <field name="model">product.label.printing</field>
+        <field name="arch" type="xml">
+            <search string="Search Product Labels">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="batch_reference"/>
+                <field name="country_id"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Window Action -->
+    <record id="action_product_labels" model="ir.actions.act_window">
+        <field name="name">Product Labels</field>
+        <field name="res_model">product.label.printing</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_product_label_search"/>
+    </record>
+
+    <!-- Application Menu -->
+    <menuitem id="menu_custom_printing_root"
+              name="Custom Printing"
+              sequence="50"/>
+
+    <menuitem id="menu_product_labels"
+              name="Product Labels"
+              parent="menu_custom_printing_root"
+              action="action_product_labels"
+              sequence="10"/>
+
+</odoo>
